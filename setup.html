@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إعداد اللوحة — زيزو سبورت</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="photos/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { --bg:#0a0a0b; --ink:#f4f3f5; --muted:#9d9aa3; --faint:#6f6c76;
+  --line:rgba(255,255,255,0.1); --red:#e11320; --red-dk:#b60e19; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 15px; line-height: 1.8;
+  font-weight: 400; -webkit-font-smoothing: antialiased; }
+a { color: #fff; }
+.shell { width: 100%; max-width: 700px; margin: 0 auto; padding: 0 18px 60px; }
+.bar { position: sticky; top: 0; z-index: 10; background: rgba(10,10,11,0.86);
+  backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.bar-in { display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
+.wm { font-weight: 900; font-size: 14px; letter-spacing: 0.14em; color: #fff; text-decoration: none; }
+.wm em { font-style: normal; color: var(--red); }
+.bar-link { font-size: 12.5px; color: var(--muted); text-decoration: none; }
+.head { padding: 40px 0 10px; }
+.eyebrow { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); }
+h1 { margin: 0; font-size: 32px; line-height: 1.12; font-weight: 900; letter-spacing: -0.03em; color: #fff; }
+.lead { margin: 12px 0 0; font-size: 14.5px; color: var(--muted); }
+ol { counter-reset: step; list-style: none; padding: 0; margin: 26px 0 0; }
+ol li { counter-increment: step; position: relative; padding: 0 0 20px 0; padding-inline-start: 38px;
+  border-inline-start: 1px solid var(--line); margin-inline-start: 12px; }
+ol li:last-child { border-inline-start-color: transparent; }
+ol li::before { content: counter(step); position: absolute; inset-inline-start: -13px; top: 2px;
+  width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%;
+  background: #fff; color: #0a0a0b; font-size: 12px; font-weight: 900; }
+ol h2 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; color: #fff; }
+ol p { margin: 0; font-size: 13.5px; color: var(--muted); }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 12.5px; background: #17171a;
+  border: 1px solid var(--line); padding: 1px 5px; border-radius: 2px; direction: ltr; display: inline-block; }
+.box { border: 1px solid var(--line); border-radius: 3px; padding: 16px; margin-top: 22px; }
+.box.warn { border-color: rgba(225,19,32,0.55); background: rgba(225,19,32,0.05); }
+.box h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #fff; }
+.box.warn h3 { color: #ff6b74; }
+.box p { margin: 0 0 4px; font-size: 13px; color: #cfccd4; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px;
+  border: 1px solid var(--line); border-radius: 3px; background: transparent; color: #fff;
+  font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 22px; }
+.btn-red { background: var(--red); border-color: var(--red); }
+.foot { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); }
+.foot p { margin: 0; font-size: 11px; line-height: 1.8; color: var(--faint); font-weight: 300; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="shell bar-in">
+    <a class="wm" href="index.html">ZEZO <em>SPORT</em></a>
+    <a class="bar-link" href="admin.html">اللوحة</a>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="head">
+    <p class="eyebrow">إعداد</p>
+    <h1>توكن اللوحة</h1>
+    <p class="lead">اللوحة بتعدّل ملفات الريبو على طول، فمحتاجة توكن من حسابك على GitHub. التوكن ده مفتاح محدود: بيفتح ريبو الموقع بس، وبنعمله مرة واحدة في دقيقتين.</p>
+  </div>
+
+  <ol>
+    <li>
+      <h2>افتح GitHub</h2>
+      <p>من المتصفح على الموبايل أو الكمبيوتر، ادخل <span dir="ltr">github.com</span> وسجّل دخول بحسابك.</p>
+    </li>
+    <li>
+      <h2>الإعدادات</h2>
+      <p>دوس على صورتك فوق على اليمين، واختار <code>Settings</code>.</p>
+    </li>
+    <li>
+      <h2>Developer settings</h2>
+      <p>انزل لآخر صفحة الإعدادات، هتلاقي <code>Developer settings</code> في القايمة اللي على الشمال. دوس عليها.</p>
+    </li>
+    <li>
+      <h2>Fine-grained tokens</h2>
+      <p><code>Personal access tokens</code> ← <code>Fine-grained tokens</code> ← <code>Generate new token</code>. لو طلب منك كلمة السر بتاعة الحساب، اكتبها.</p>
+    </li>
+    <li>
+      <h2>اسم التوكن ومدة صلاحيته</h2>
+      <p>اسم التوكن: <code>zizo-admin</code>. ومدة الصلاحية خليها سنة، وبتجدده بعدين لما يخلص.</p>
+    </li>
+    <li>
+      <h2>الريبو المسموح</h2>
+      <p>اختار <code>Only select repositories</code> وحدد <code>zizo-sport</code> بس. كده التوكن ده مش بيفتح أي ريبو تاني عندك.</p>
+    </li>
+    <li>
+      <h2>الصلاحية</h2>
+      <p>من <code>Repository permissions</code> دوّر على <code>Contents</code> وخليها <code>Read and write</code>. سيبه بقى كل حاجة تانية زي ما هي، مفيش صلاحيات تانية محتاجة.</p>
+    </li>
+    <li>
+      <h2>انشئ التوكن وانسخه</h2>
+      <p>دوس <code>Generate token</code>. التوكن بيظهر مرة واحدة بس، فانسخه على طول. لو قفلت الصفحة قبل ما تنسخه، امسحه واعمل واحد جديد.</p>
+    </li>
+    <li>
+      <h2>الصقه في اللوحة</h2>
+      <p>افتح <a href="admin.html">اللوحة</a>، الصق التوكن في خانة «التوكن»، ودوس «اتصال». لو ظهر «متصل» وقايمة المنتجات، خلصت.</p>
+    </li>
+  </ol>
+
+  <div class="box warn">
+    <h3>التوكن زي كلمة السر</h3>
+    <p>مت بعتهوش لحد، ومتحطهوش في أي رسالة أو ملف. اللوحة بتحفظه في المتصفح اللي فتحتها منه بس، مش في الموقع. ولو حسّيت إنه ظهر لحد، ارجع لنفس الصفحة على GitHub وامسحه، واعمل واحد جديد في دقيقة.</p>
+  </div>
+
+  <div class="box">
+    <h3>لو الريبو لسه مش موجود</h3>
+    <p>اعمل ريبو جديد على GitHub اسمه <code>zizo-sport</code>، وارفع عليه ملفات الموقع كلها في الجذر (مش جوّا فولدر). بعد كده من <code>Settings</code> ← <code>Pages</code> اختار الفرع <code>main</code> والفولدر <code>/ (root)</code>، والموقع هيفتح على <code>mralaaali-lang.github.io/zizo-sport</code>، واللوحة على نفس اللينك + <code>/admin.html</code>.</p>
+  </div>
+
+  <a class="btn btn-red" href="admin.html">افتح اللوحة</a>
+
+  <div class="foot">
+    <p>زيزو سبورت — ملابس رياضية، المواصلة، القاهرة. اللوحة والموقع بيشتغلوا على GitHub Pages من غير سيرفر ومن غير مصاريف شهرية.</p>
+  </div>
+</main>
+
+</body>
+</html>

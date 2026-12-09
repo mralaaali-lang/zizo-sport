@@ -119,10 +119,10 @@
   Z.loadProducts(function (err, items, skipped) {
     if (err || !items.length) {
       document.documentElement.setAttribute('data-source', 'fallback');
-      note('مش قادرين نحدّث الأسعار من الشيت دلوقتي، اللي تحت آخر حاجة معروفة. لو في سعر مختلف، أكده معانا على واتساب.');
+      note('مش قادرين نحدّث الأسعار دلوقتي، اللي تحت آخر حاجة معروفة. لو في سعر مختلف، أكده معانا على واتساب.');
       return;
     }
-    document.documentElement.setAttribute('data-source', 'sheet');
+    document.documentElement.setAttribute('data-source', 'products-json');
     grid.innerHTML = items.map(card).join('');
     wire(grid);
     buildFilters(items);

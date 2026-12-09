@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة التحكم — زيزو سبورت</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="photos/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #0a0a0b; --ink: #f4f3f5; --muted: #9d9aa3; --faint: #6f6c76;
+  --line: rgba(255,255,255,0.1); --red: #e11320; --red-dk: #b60e19;
+  --field: #111113; --ok: #4bbf7a;
+}
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 15px; line-height: 1.7;
+  font-weight: 400; padding-bottom: 96px; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+a { color: inherit; }
+.shell { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 18px; }
+
+/* bar */
+.bar { position: sticky; top: 0; z-index: 40; background: rgba(10,10,11,0.86);
+  backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.bar-in { display: flex; align-items: center; justify-content: space-between; min-height: 58px; gap: 10px; }
+.wm { font-weight: 900; font-size: 14px; letter-spacing: 0.14em; color: #fff; text-decoration: none; }
+.wm em { font-style: normal; color: var(--red); }
+.bar-link { font-size: 12.5px; color: var(--muted); text-decoration: none; }
+.bar-link:hover { color: #fff; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); margin-inline-end: 5px; }
+.dot.on { background: var(--ok); }
+.dot.off { background: var(--red); }
+.status { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; }
+
+/* head */
+.head { padding: 34px 0 18px; }
+.eyebrow { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); }
+.head h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 900; letter-spacing: -0.03em; color: #fff; }
+.head p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+  padding: 0 18px; border: 1px solid var(--line); border-radius: 3px; background: transparent;
+  color: #fff; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:active { opacity: 0.85; }
+.btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-red:hover { background: var(--red-dk); }
+.btn-quiet { color: var(--muted); }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* fields */
+.field { margin-top: 14px; }
+.field label { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; }
+.field input[type="text"], .field input[type="number"], .field input[type="password"], .field select, .field textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px;
+  background: var(--field); color: #fff; font: inherit; font-size: 15px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 1px solid var(--red); outline-offset: 1px; }
+.field .hint { margin: 6px 0 0; font-size: 11.5px; color: var(--faint); font-weight: 300; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* gate */
+.card { border: 1px solid var(--line); border-radius: 3px; padding: 18px; margin-top: 16px; }
+.card h2 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #fff; }
+.card p { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+.warn { border-inline-start: 2px solid var(--red); padding-inline-start: 12px; margin-top: 14px; }
+.warn p { color: #cfccd4; font-size: 12.5px; }
+
+/* list */
+.list { margin-top: 10px; border-top: 1px solid var(--line); }
+.item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.thumb { width: 54px; height: 54px; flex: 0 0 auto; border-radius: 3px; background: #141416;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07); overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.is-empty { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 10px), #141416; }
+.item-main { flex: 1 1 auto; min-width: 0; }
+.item-name { margin: 0; font-size: 14.5px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-meta { margin: 1px 0 0; font-size: 11.5px; color: var(--faint); }
+.item-price { font-size: 13px; font-weight: 700; color: #fff; margin-inline-start: 6px; }
+.item-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.icon-btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--muted);
+  font: inherit; font-size: 13px; cursor: pointer; }
+.icon-btn:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+.icon-btn.danger:hover { color: var(--red); border-color: rgba(225,19,32,0.5); }
+.item.hidden-item .item-name, .item.hidden-item .item-price { color: var(--faint); }
+.item.confirm { background: rgba(225,19,32,0.07); }
+.confirm-bar { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: #fff; }
+.confirm-bar .btn { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
+
+/* editor sheet */
+.sheet { position: fixed; inset: 0; z-index: 60; background: rgba(6,6,7,0.72); display: none; }
+.sheet.open { display: block; }
+.sheet-in { position: absolute; inset-inline: 0; bottom: 0; max-height: 92vh; overflow-y: auto;
+  background: var(--bg); border-top: 1px solid var(--line); border-radius: 8px 8px 0 0;
+  padding: 16px 18px calc(24px + env(safe-area-inset-bottom)); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.sheet-head h2 { margin: 0; font-size: 18px; font-weight: 900; color: #fff; }
+.pick { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.pick-preview { width: 76px; height: 76px; border-radius: 3px; background: #141416; overflow: hidden; flex: 0 0 auto;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+  font-size: 10.5px; color: var(--faint); text-align: center; }
+.pick-preview img { width: 100%; height: 100%; object-fit: cover; }
+.pick input[type="file"] { display: none; }
+.sheet-actions { display: flex; gap: 10px; margin-top: 20px; }
+.sheet-actions .btn { flex: 1 1 0; }
+
+/* toast */
+.toast { position: fixed; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 80;
+  padding: 12px 14px; border-radius: 3px; background: #16161a; border: 1px solid var(--line);
+  color: #fff; font-size: 13px; display: none; }
+.toast.show { display: block; }
+.toast.bad { border-color: rgba(225,19,32,0.6); }
+.toast.good { border-color: rgba(75,191,122,0.5); }
+
+.foot { margin-top: 34px; padding: 18px 0 30px; border-top: 1px solid var(--line); }
+.foot p { margin: 0; font-size: 11px; line-height: 1.8; color: var(--faint); font-weight: 300; }
+.foot a { color: var(--muted); }
+@media (min-width: 700px) {
+  .head h1 { font-size: 38px; }
+  .sheet-in { inset-inline: 0; max-width: 620px; margin: 0 auto; border-radius: 8px 8px 0 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="shell bar-in">
+    <a class="wm" href="index.html">ZEZO <em>SPORT</em></a>
+    <span class="status"><span class="dot" id="status-dot"></span><span id="status-text">مش متصل</span></span>
+    <a class="bar-link" href="index.html">الموقع</a>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- بوابة التوكن -->
+  <section id="gate">
+    <div class="head">
+      <p class="eyebrow">لوحة التحكم</p>
+      <h1>المنتجات</h1>
+      <p>من هنا تضيف منتج، تغيّر سعر، ترفع صورة، أو تخفي منتج خلص.</p>
+    </div>
+
+    <div class="card">
+      <h2>محتاج توكن GitHub</h2>
+      <p>اللوحة بتكتب في الريبو على طول، فمحتاجة توكن من حسابك على GitHub. التوكن بيتخزن في المتصفح ده بس، ومش بيتبعت لأي حتة تانية.</p>
+      <div class="field">
+        <label for="token">التوكن</label>
+        <input id="token" type="password" inputmode="text" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        <p class="hint">لو مش معاك توكن، اتبع خطوات <a href="setup.html">صفحة الإعداد</a>، دقيقتين وتخلص.</p>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-red" id="save-token" type="button">اتصال</button>
+      </div>
+      <div class="warn">
+        <p>التوكن بيفضل محفوظ في الجهاز ده. لو فتحت اللوحة من موبايل تاني، هتحتاج تحط التوكن فيه كمان. ولو حد فتح المتصفح بتاعك، يقدر يعدّل المنتجات، فاستخدم توكن محدود على ريبو الموقع بس.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- اللوحة -->
+  <section id="panel" hidden>
+    <div class="head">
+      <p class="eyebrow">لوحة التحكم</p>
+      <h1>المنتجات</h1>
+      <p><span id="count">0</span> منتج في الموقع، والتغيير بيظهر على الموقع في أقل من دقيقة.</p>
+    </div>
+
+    <button class="btn btn-red btn-block" id="add" type="button">+ منتج جديد</button>
+
+    <div class="list" id="list"></div>
+
+    <div class="sheet-actions">
+      <button class="btn btn-quiet" id="reload" type="button">تحديث من الريبو</button>
+      <button class="btn btn-quiet" id="forget" type="button">امسح التوكن من الجهاز</button>
+    </div>
+
+    <div class="foot">
+      <p>اللوحة بتكتب في <span dir="ltr">products.json</span> و<span dir="ltr">photos/</span> في ريبو الموقع. أي تعديل بياخد أقل من دقيقة لحد ما يظهر على الموقع. <a href="setup.html">طريقة عمل التوكن</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- محرر المنتج -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <h2 id="sheet-title">منتج جديد</h2>
+      <button class="icon-btn" id="close-sheet" type="button" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="f-name">اسم المنتج</label>
+      <input id="f-name" type="text" placeholder="مثال: ترنج شتوي مبطن">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="f-cat">القسم</label>
+        <select id="f-cat">
+          <option value="ترنج">ترنج</option>
+          <option value="شروال">شروال</option>
+          <option value="تي شيرت">تي شيرت</option>
+          <option value="شورت">شورت</option>
+          <option value="كات">كات</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-price">السعر (جنيه)</label>
+        <input id="f-price" type="number" inputmode="numeric" min="0" step="1" placeholder="350">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="f-old">السعر القديم (اختياري)</label>
+        <input id="f-old" type="number" inputmode="numeric" min="0" step="1" placeholder="مش لازم">
+      </div>
+      <div class="field">
+        <label for="f-sizes">المقاسات (اختياري)</label>
+        <input id="f-sizes" type="text" placeholder="S,M,L,XL,XXL" dir="ltr">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>الصورة</label>
+      <div class="pick">
+        <div class="pick-preview" id="preview">مفيش صورة</div>
+        <div>
+          <label class="btn" for="f-photo" style="min-height:40px;font-size:13px">اختار صورة</label>
+          <input id="f-photo" type="file" accept="image/*">
+          <p class="hint">بتتصغّر لـ ١٢٠٠ بكسل وبتترفع JPEG، فمش بتاخد مساحة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-visible">ظاهر على الموقع</label>
+      <select id="f-visible">
+        <option value="1">ظاهر</option>
+        <option value="0">مخفي</option>
+      </select>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn btn-red" id="save" type="button">حفظ المنتج</button>
+      <button class="btn btn-quiet" id="cancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "products": [
+    {
+      "name": "ترنج شتوي رجالي مبطن",
+      "cat": "ترنج",
+      "price": 350,
+      "old": 0,
+      "sizes": [],
+      "photo": "photos/tracksuit-olive.jpg",
+      "visible": true,
+      "alt": "ترنج رياضي شتوي مبطن بلون زيتي"
+    },
+    {
+      "name": "جاكت ترنج",
+      "cat": "ترنج",
+      "price": 200,
+      "old": 0,
+      "sizes": [],
+      "photo": "photos/jacket-black.jpg",
+      "visible": true,
+      "alt": "جاكت رياضي أسود"
+    },
+    {
+      "name": "شروال شتوي",
+      "cat": "شروال",
+      "price": 100,
+      "old": 0,
+      "sizes": [],
+      "photo": "photos/pants-black.jpg",
+      "visible": true,
+      "alt": "شروال رياضي شتوي أسود"
+    },
+    {
+      "name": "شروال مستورد جديد",
+      "cat": "شروال",
+      "price": 125,
+      "old": 0,
+      "sizes": [],
+      "photo": "photos/pants-navy.jpg",
+      "visible": true,
+      "alt": "شروال رياضي مستورد كحلي"
+    },
+    {
+      "name": "شروال قطن 100%",
+      "cat": "شروال",
+      "price": 100,
+      "old": 0,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "photo": "photos/pants-grey.jpg",
+      "visible": true,
+      "alt": "شروال قطن رمادي"
+    },
+    {
+      "name": "شروال غطس مطبوع",
+      "cat": "شروال",
+      "price": 100,
+      "old": 0,
+      "sizes": [],
+      "photo": "photos/shorts-print.jpg",
+      "visible": true,
+      "alt": "شروال غطس مطبوع"
+    },
+    {
+      "name": "تيشرت قطن Nile Stock",
+      "cat": "تي شيرت",
+      "price": 90,
+      "old": 0,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "photo": "photos/tee-white.jpg",
+      "visible": true,
+      "alt": "تيشرت قطن أبيض"
+    },
+    {
+      "name": "تيشرت قطن مستورد",
+      "cat": "تي شيرت",
+      "price": 150,
+      "old": 300,
+      "sizes": [],
+      "photo": "photos/tee-black.jpg",
+      "visible": true,
+      "alt": "تيشرت قطن أسود"
+    },
+    {
+      "name": "شورت سوفت مستورد",
+      "cat": "شورت",
+      "price": 150,
+      "old": 250,
+      "sizes": [],
+      "photo": "photos/shorts-navy.jpg",
+      "visible": true,
+      "alt": "شورت رياضي كحلي"
+    },
+    {
+      "name": "كات بحر",
+      "cat": "كات",
+      "price": 100,
+      "old": 175,
+      "sizes": [],
+      "photo": "photos/cap-blue.jpg",
+      "visible": true,
+      "alt": "كات بحر أزرق"
+    },
+    {
+      "name": "كات جيم",
+      "cat": "كات",
+      "price": 100,
+      "old": 175,
+      "sizes": [],
+      "photo": "photos/cap-black.jpg",
+      "visible": true,
+      "alt": "كات جيم أسود"
+    }
+  ]
+}
