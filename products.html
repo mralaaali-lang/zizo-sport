@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتجر — زيزو سبورت</title>
+<meta name="description" content="منتجات زيزو سبورت: ترنج، شروال، تي شيرت، شورت وكات بأسعار تبدأ من 90 جنيه. الطلب على واتساب والدفع إنستا باي.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="photos/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="shell bar-in">
+    <a class="brand" href="index.html" aria-label="زيزو سبورت">
+      <span class="wm">ZEZO <em>SPORT</em></span>
+    </a>
+    <a class="bar-link" href="index.html">الرئيسية</a>
+  </div>
+</header>
+
+<main>
+  <section class="shell head">
+    <p class="eyebrow">المتجر</p>
+    <h1>كل المنتجات</h1>
+    <p class="lede">أسعار المحل زي ما هي، من غير وسيط. تختار مقاسك وتطلب على واتساب.</p>
+  </section>
+
+  <div class="shell">
+    <div class="filters" id="filters" role="group" aria-label="القسم">
+      <button type="button" data-filter="all" aria-pressed="true">الكل</button>
+        <button type="button" data-filter="ترنج" aria-pressed="false">ترنج</button>
+        <button type="button" data-filter="شروال" aria-pressed="false">شروال</button>
+        <button type="button" data-filter="تي شيرت" aria-pressed="false">تي شيرت</button>
+        <button type="button" data-filter="شورت" aria-pressed="false">شورت</button>
+        <button type="button" data-filter="كات" aria-pressed="false">كات</button>
+    </div>
+    <p class="tally"><span id="count">11</span> منتج</p>
+    <p class="note" id="sheet-note" hidden></p>
+  </div>
+
+  <section class="shell">
+    <div class="grid" id="grid">
+    <article class="card" data-cat="ترنج">
+      <a class="shot" href="photos/tracksuit-olive.jpg" aria-label="ترنج شتوي رجالي مبطن">
+        <img src="photos/tracksuit-olive.jpg" alt="ترنج رياضي شتوي مبطن بلون زيتي" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">ترنج شتوي رجالي مبطن</h3>
+        <p class="spec">جاكيت وبنطلون — شتوي</p>
+        <p class="price"><span class="amount">350</span> <span class="cur">جنيه</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="ترنج">
+      <a class="shot" href="photos/jacket-black.jpg" aria-label="جاكت ترنج">
+        <img src="photos/jacket-black.jpg" alt="جاكت رياضي أسود" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">جاكت ترنج</h3>
+        <p class="spec">جاكت رياضي لوحده</p>
+        <p class="price"><span class="amount">200</span> <span class="cur">جنيه</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="شروال">
+      <a class="shot" href="photos/pants-black.jpg" aria-label="شروال شتوي">
+        <img src="photos/pants-black.jpg" alt="شروال رياضي شتوي أسود" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">شروال شتوي</h3>
+        <p class="price"><span class="amount">100</span> <span class="cur">جنيه</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="شروال">
+      <a class="shot" href="photos/pants-navy.jpg" aria-label="شروال مستورد جديد">
+        <img src="photos/pants-navy.jpg" alt="شروال رياضي مستورد كحلي" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">شروال مستورد جديد</h3>
+        <p class="spec">الشغل الجديد المستورد</p>
+        <p class="price"><span class="amount">125</span> <span class="cur">جنيه</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="شروال">
+      <a class="shot" href="photos/pants-grey.jpg" aria-label="شروال قطن 100%">
+        <img src="photos/pants-grey.jpg" alt="شروال قطن رمادي" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">شروال قطن 100%</h3>
+        <p class="spec">بواقي تصدير</p>
+        <p class="price"><span class="amount">100</span> <span class="cur">جنيه</span></p>
+        <div class="sizer">
+          <span class="sizer-l">المقاس</span>
+          <select aria-label="المقاس" data-size>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L" selected>L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+        </div>
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="شروال">
+      <a class="shot" href="photos/shorts-print.jpg" aria-label="شروال غطس مطبوع">
+        <img src="photos/shorts-print.jpg" alt="شروال غطس مطبوع" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">شروال غطس مطبوع</h3>
+        <p class="spec">مقاسات L وفوق</p>
+        <p class="price"><span class="amount">100</span> <span class="cur">جنيه</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="تي شيرت">
+      <a class="shot" href="photos/tee-white.jpg" aria-label="تيشرت قطن Nile Stock">
+        <img src="photos/tee-white.jpg" alt="تيشرت قطن أبيض" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">تيشرت قطن Nile Stock</h3>
+        <p class="spec">أورجينال</p>
+        <p class="price"><span class="amount">90</span> <span class="cur">جنيه</span></p>
+        <div class="sizer">
+          <span class="sizer-l">المقاس</span>
+          <select aria-label="المقاس" data-size>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L" selected>L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+        </div>
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="تي شيرت">
+      <a class="shot" href="photos/tee-black.jpg" aria-label="تيشرت قطن مستورد">
+        <img src="photos/tee-black.jpg" alt="تيشرت قطن أسود" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">تيشرت قطن مستورد</h3>
+        <p class="price"><span class="amount">150</span> <span class="cur">جنيه</span> <span class="old">بدل 300</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="شورت">
+      <a class="shot" href="photos/shorts-navy.jpg" aria-label="شورت سوفت مستورد">
+        <img src="photos/shorts-navy.jpg" alt="شورت رياضي كحلي" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">شورت سوفت مستورد</h3>
+        <p class="price"><span class="amount">150</span> <span class="cur">جنيه</span> <span class="old">بدل 250</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="كات">
+      <a class="shot" href="photos/cap-blue.jpg" aria-label="كات بحر">
+        <img src="photos/cap-blue.jpg" alt="كات بحر أزرق" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">كات بحر</h3>
+        <p class="spec">مستورد</p>
+        <p class="price"><span class="amount">100</span> <span class="cur">جنيه</span> <span class="old">بدل 175</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    <article class="card" data-cat="كات">
+      <a class="shot" href="photos/cap-black.jpg" aria-label="كات جيم">
+        <img src="photos/cap-black.jpg" alt="كات جيم أسود" width="900" height="900" loading="lazy">
+      </a>
+      <div class="body">
+        <h3 class="name">كات جيم</h3>
+        <p class="spec">مستورد</p>
+        <p class="price"><span class="amount">100</span> <span class="cur">جنيه</span> <span class="old">بدل 175</span></p>
+
+        <a class="order" href="https://wa.me/201151989187" data-order>اطلب على واتساب</a>
+      </div>
+    </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <p class="foot-brand"><span class="wm">ZEZO <em>SPORT</em></span></p>
+    <p class="foot-brand">ملابس رياضية، المواصلة، القاهرة.</p>
+    <p class="foot-small">المنتجات اللي عليها مقاسات اختار مقاسك، والباقي اسأل على مقاسه في الواتساب. أسماء المنتجات والأسعار والأقسام مأخوذة من بوستات المحل. صور المنتجات رسومات توضيحية مش صور المحل الفعلية، وبتتحول لصور المحل الحقيقية قبل النشر.</p>
+    <p class="foot-small"><a href="index.html">العودة للصفحة الرئيسية</a></p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn-red" href="https://wa.me/201151989187">اطلب على واتساب</a>
+</div>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+</body>
+</html>
